@@ -1,0 +1,49 @@
+{
+  "title": "Drug-matched versus other-drug training for RNA-based ranking of colorectal cancer organoid sensitivity: a paired cross-centre study",
+  "upload_type": "software",
+  "version": "v7",
+  "access_right": "open",
+  "license": "other-closed",
+  "creators": [
+    {
+      "name": "Yu, Yi"
+    },
+    {
+      "name": "Liu, Fan"
+    },
+    {
+      "name": "Hu, Yiyuan"
+    },
+    {
+      "name": "Zhang, Henglin"
+    }
+  ],
+  "description": "Analysis code, rank-based inputs and donor-level results for the paired comparison of drug-matched and other-drug RNA models in colorectal cancer organoids. This version adds the Mannheim evaluation, additional-series paired comparisons and training- and test-donor influence analyses to the frozen Oslo–STRATEGIC resource. Component-specific rights and attribution are documented in RIGHTS.md.",
+  "related_identifiers": [
+    {
+      "identifier": "10.17632/hr94h42xdc.3",
+      "relation": "isDerivedFrom",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.34894/QWAR8P",
+      "relation": "isDerivedFrom",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24710218",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.6389655",
+      "relation": "isDerivedFrom",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1038/s41467-022-30722-9",
+      "relation": "references",
+      "scheme": "doi"
+    }
+  ]
+}

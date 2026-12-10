@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Please cite this version of the study's analysis software and the original sources for the datasets used."
+type: software
+title: "Drug-matched versus other-drug training for RNA-based ranking of colorectal cancer organoid sensitivity: a paired cross-centre study"
+version: "v7"
+authors:
+  - family-names: "Yu"
+    given-names: "Yi"
+  - family-names: "Liu"
+    given-names: "Fan"
+  - family-names: "Hu"
+    given-names: "Yiyuan"
+  - family-names: "Zhang"
+    given-names: "Henglin"
+repository-code: "https://github.com/ulysses-93/crc-organoid-paired-drug-training"
+doi: "10.5281/zenodo.25061437"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24710217"
+    description: "Version-independent Zenodo DOI resolving to the latest published version."
