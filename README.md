@@ -2,13 +2,15 @@
 
 **Drug-matched versus other-drug training for RNA-based ranking of colorectal cancer organoid sensitivity: a paired cross-centre study**
 
-Yi Yu, Fan Liu, Yiyuan Hu and Henglin Zhang · v8
+Yi Yu, Fan Liu, Yiyuan Hu and Henglin Zhang · v9
 
 Oslo organoids from 52 donors supplied the RNA profiles and drug responses used to train the models. We applied both scores to each external donor and compared their Spearman correlations with the same measured sensitivity. The repository contains analysis-ready inputs, donor scores, reference results, scripts and figure code for the comparisons in STRATEGIC (34 donors), Mannheim (11 donors) and five further series. See [RIGHTS.md](RIGHTS.md) for source credits, accessions, transformations and conditions of reuse.
 
 ## Version history
 
-This editorial release renumbers the manuscript’s supplementary tables S1–S5. These correspond, in order, to tables S2–S6 in the [v7 archive](https://doi.org/10.5281/zenodo.25061437). Numerical inputs, model weights, statistical programs and result tables are identical across the two versions. The Mannheim and primary analysis ZIPs are byte-identical to v7. Supplementary figures, tables A–E in the S1 Appendix and cited studies’ table numbers retain their original labels.
+Version 9 clarifies where the supplementary materials report estimates and where the archive provides finite bootstrap counts. The manuscript materials also clarify the citation for the proliferation genes and the drug in the STRATEGIC donor-omission highlight. All numerical inputs, model weights, statistical analysis code and result tables are identical to those in the [v8 archive](https://doi.org/10.5281/zenodo.25083661).
+
+Version 8 renumbered the manuscript’s supplementary tables S1–S5. These correspond, in order, to tables S2–S6 in the [v7 archive](https://doi.org/10.5281/zenodo.25061437). Numerical inputs, model weights, statistical programs and result tables are identical across the two versions. The Mannheim and primary analysis ZIPs are byte-identical to v7. Supplementary figures, tables A–E in the S1 Appendix and cited studies’ table numbers retain their original labels.
 
 ## Reproduce the comparisons
 
@@ -33,7 +35,7 @@ python reproduce.py results_full --full-v6 CRC_organoid_source_data_and_code_v6.
 | --- | --- |
 | `Oslo_STRATEGIC_primary.zip` | Frozen v6 inputs and outputs for the primary comparison, including Oslo expression and DSS, STRATEGIC expression and GR-AUC, coded donor linkage, weights, gene list and primary analysis scripts. The three-drug matrix and contrast estimates underlie Figure 2. |
 | `Additional_file_2_Mannheim.zip` | Gene-wise expression midranks, donor mapping, two single-agent response extracts, predictions, bootstrap intervals, code for Figure 3, and source-reconstruction scripts. The 150-gene and 149-gene checks are both included. |
-| `Additional_file_3_Paired_models.zip` | Five external series, with five 5-FU comparisons and one exploratory SN-38 comparison. Includes within-series response ranks, donor-level scores, derived bootstrap kernels, scripts and Table S1. |
+| `Additional_file_3_Paired_models.zip` | Five external series, with five 5-FU comparisons and one exploratory SN-38 comparison. Table S1 reports paired estimates and intervals. `paired_metrics.csv` lists finite bootstrap counts (`matched_finite`, `other_finite`, `delta_finite`) and links to outcome sources. The archive also contains donor scores, response ranks, score kernels and scripts. |
 | `Additional_file_5_Lapatinib_analysis.zip` | Test-donor omissions, single-drug comparators, training-donor refits and scripts for supplementary Figure S2, Figure S3 and Tables S2–S5. The `manuscript_figures` directory supplies the current Figure 1 and graphical abstract scripts. |
 
 The numbered ZIP names identify the analysis modules and are retained so that the original commands continue to work. The journal supplements are the human-readable documents. Each ZIP contains SHA-256 checksums. Figure 3 in this manuscript shows the Mannheim results. Figure 3 in the historical v6 record shows the earlier Oslo HER2 analysis, now a supplementary figure. Figure instructions and optional plotting dependencies are listed in the sensitivity archive's README. The complete v6 input may be used wherever a plotting or sensitivity script accepts the compact primary ZIP.
@@ -42,6 +44,6 @@ The public Mannheim replay uses donor midranks calculated separately for each ge
 
 ## Citation
 
-For reproducing this study, cite Yu Y, Liu F, Hu Y and Zhang H, *Drug-matched versus other-drug training for RNA-based ranking of colorectal cancer organoid sensitivity: a paired cross-centre study*, v8, Zenodo, together with the relevant source studies. [Zenodo v8 DOI 10.5281/zenodo.25083661](https://doi.org/10.5281/zenodo.25083661) · [Citation metadata](CITATION.cff)
+For reproducing this study, cite Yu Y, Liu F, Hu Y and Zhang H, *Drug-matched versus other-drug training for RNA-based ranking of colorectal cancer organoid sensitivity: a paired cross-centre study*, v9, Zenodo, together with the relevant source studies. [Zenodo v9 DOI 10.5281/zenodo.25091422](https://doi.org/10.5281/zenodo.25091422) · [Citation metadata](CITATION.cff)
 
 The version-independent DOI resolves to the latest published release in this series. [All versions DOI 10.5281/zenodo.24710217](https://doi.org/10.5281/zenodo.24710217)

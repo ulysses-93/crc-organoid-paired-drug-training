@@ -1,7 +1,7 @@
 {
   "title": "Drug-matched versus other-drug training for RNA-based ranking of colorectal cancer organoid sensitivity: a paired cross-centre study",
   "upload_type": "software",
-  "version": "v8",
+  "version": "v9",
   "access_right": "open",
   "license": "other-closed",
   "creators": [
@@ -18,7 +18,7 @@
       "name": "Zhang, Henglin"
     }
   ],
-  "description": "Analysis code, rank-based inputs and donor-level results for the paired comparison of drug-matched and other-drug RNA models in colorectal cancer organoids. This editorial release aligns supplementary tables S1–S5 with the manuscript. The models, numerical inputs and results are the same as in v7. Component-specific rights and attribution are documented in RIGHTS.md.",
+  "description": "Analysis code, rank-based inputs and donor-level results for the paired comparison of drug-matched and other-drug RNA models in colorectal cancer organoids. Table S1 reports paired estimates and intervals. The finite bootstrap counts and source links are in paired_metrics.csv within Additional_file_3_Paired_models.zip. The numerical inputs, model weights, statistical analysis code and results are identical to v8. Component-specific rights and attribution are documented in RIGHTS.md.",
   "related_identifiers": [
     {
       "identifier": "10.17632/hr94h42xdc.3",
