@@ -1,7 +1,7 @@
 {
-  "title": "Drug-matched versus other-drug training for RNA-based ranking of colorectal cancer organoid sensitivity: a paired cross-centre study",
+  "title": "Data and code for What does drug-matched training add to RNA-based sensitivity rankings? Simulations and cross-centre comparisons in colorectal cancer organoids",
   "upload_type": "software",
-  "version": "v9",
+  "version": "v12",
   "access_right": "open",
   "license": "other-closed",
   "creators": [
@@ -18,7 +18,7 @@
       "name": "Zhang, Henglin"
     }
   ],
-  "description": "Analysis code, rank-based inputs and donor-level results for the paired comparison of drug-matched and other-drug RNA models in colorectal cancer organoids. Table S1 reports paired estimates and intervals. The finite bootstrap counts and source links are in paired_metrics.csv within Additional_file_3_Paired_models.zip. The numerical inputs, model weights, statistical analysis code and results are identical to v8. Component-specific rights and attribution are documented in RIGHTS.md.",
+  "description": "Version v12 adds two simulation studies, a comparison of individual and combined drug scores in 11 series–drug comparisons, and an unpooled forest plot of five 5-FU series. The four original organoid analysis modules are unchanged from v9 (https://doi.org/10.5281/zenodo.25091422). The extension includes protocols, seeds, simulation results, analysis and plotting scripts, and the code for Tables S6–S9. README.md maps files to the current figures and supplements and explains which checks require the v6 archive. RIGHTS.md describes attribution and reuse terms.",
   "related_identifiers": [
     {
       "identifier": "10.17632/hr94h42xdc.3",
@@ -42,6 +42,11 @@
     },
     {
       "identifier": "10.1038/s41467-022-30722-9",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25091422",
       "relation": "references",
       "scheme": "doi"
     }

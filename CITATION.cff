@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "Please cite this version of the study's analysis software and the original sources for the datasets used."
 type: software
-title: "Drug-matched versus other-drug training for RNA-based ranking of colorectal cancer organoid sensitivity: a paired cross-centre study"
-version: "v9"
+title: "Data and code for What does drug-matched training add to RNA-based sensitivity rankings? Simulations and cross-centre comparisons in colorectal cancer organoids"
+version: "v12"
 authors:
   - family-names: "Yu"
     given-names: "Yi"
@@ -13,7 +13,7 @@ authors:
   - family-names: "Zhang"
     given-names: "Henglin"
 repository-code: "https://github.com/ulysses-93/crc-organoid-paired-drug-training"
-doi: "10.5281/zenodo.25091422"
+doi: "10.5281/zenodo.25112366"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.24710217"

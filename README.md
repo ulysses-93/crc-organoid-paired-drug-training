@@ -1,49 +1,56 @@
-# Paired training outcomes in colorectal cancer organoids
+# Paired comparisons of drug training outcomes
 
-**Drug-matched versus other-drug training for RNA-based ranking of colorectal cancer organoid sensitivity: a paired cross-centre study**
+**What does drug-matched training add to RNA-based sensitivity rankings? Simulations and cross-centre comparisons in colorectal cancer organoids**
 
-Yi Yu, Fan Liu, Yiyuan Hu and Henglin Zhang · v9
+Yi Yu, Fan Liu, Yiyuan Hu and Henglin Zhang · v12 · [Zenodo 10.5281/zenodo.25112366](https://doi.org/10.5281/zenodo.25112366) · [GitHub](https://github.com/ulysses-93/crc-organoid-paired-drug-training)
 
-Oslo organoids from 52 donors supplied the RNA profiles and drug responses used to train the models. We applied both scores to each external donor and compared their Spearman correlations with the same measured sensitivity. The repository contains analysis-ready inputs, donor scores, reference results, scripts and figure code for the comparisons in STRATEGIC (34 donors), Mannheim (11 donors) and five further series. See [RIGHTS.md](RIGHTS.md) for source credits, accessions, transformations and conditions of reuse.
+Both RNA scores are evaluated in the same donors against the same drug response. The difference in Spearman correlations (Δρ) compares training on that drug with training on two other drugs. A positive correlation for the matched model alone cannot establish specificity. The simulations show how combining scores and changing measurement precision affect this comparison.
 
-## Version history
+Oslo contributed 52 training donors. STRATEGIC contributed 34 test donors. We evaluated lapatinib retrospectively in 11 Mannheim donors after examining STRATEGIC. The five additional 5-FU series are shown separately. Some of the 11 series–drug comparisons reuse the same donors.
 
-Version 9 clarifies where the supplementary materials report estimates and where the archive provides finite bootstrap counts. The manuscript materials also clarify the citation for the proliferation genes and the drug in the STRATEGIC donor-omission highlight. All numerical inputs, model weights, statistical analysis code and result tables are identical to those in the [v8 archive](https://doi.org/10.5281/zenodo.25083661).
+## Reproduce the results
 
-Version 8 renumbered the manuscript’s supplementary tables S1–S5. These correspond, in order, to tables S2–S6 in the [v7 archive](https://doi.org/10.5281/zenodo.25061437). Numerical inputs, model weights, statistical programs and result tables are identical across the two versions. The Mannheim and primary analysis ZIPs are byte-identical to v7. Supplementary figures, tables A–E in the S1 Appendix and cited studies’ table numbers retain their original labels.
-
-## Reproduce the comparisons
-
-Download and extract this repository, install the numerical dependencies and run the following from its top directory. Python 3.11 or later, NumPy and pandas are required. The output directory must be new or empty.
+Extract the repository or Zenodo ZIP to a short local path. Use Python 3.12 in a fresh environment. Run these commands from the directory containing this README, with new output directories.
 
 ```sh
-python -m pip install -r requirements.txt
+python -m zipfile -e extension.zip .
+python -m pip install -r extension/requirements.txt
 python reproduce.py results
+python extension/replay.py --out check
 ```
 
-The script refits the Oslo models, evaluates the paired STRATEGIC comparisons, runs the Mannheim analysis and its probe sensitivity check, verifies the six series–drug comparisons against their stored score kernels, and runs the three lapatinib sensitivity analyses. Its output includes primary correlations, matrix and patient-level predictions, paired bootstrap intervals, deletion estimates, individual-drug comparator results and 52 Oslo refits for each external cohort. The distributed input ZIPs are read locally. File and numerical checks are built into the workflow.
+The first analysis command refits the primary Oslo models, evaluates STRATEGIC and Mannheim, checks the additional series against the stored score kernels, and repeats donor omissions, single-drug comparisons and Oslo refits. The second checks the original protocols and weights, reconstructs summaries from stored results, verifies selected batches, and redraws Figures 2 and 5 and Additional files 5 and 6. It uses the stored empirical comparisons for Table S9. See `extension/README.md` for plotting dependencies, font alternatives and numerical checks. The root `requirements.txt` covers only the original numerical workflow.
 
-For the additional series, the optional command below also reconstructs the score kernels' results directly from the original prepared expression and drug data and compares endpoint ranks and predictions against this release. Download the original v6 record, extract its inner archive named `CRC_organoid_source_data_and_code_v6.zip`, and supply that file. The v6 release also provides source extraction notes, the independent implementation of the primary model and the supporting Oslo passage and molecular analyses. [Historical v6 release](https://doi.org/10.5281/zenodo.24710218)
+To refit both simulations and recalculate the empirical comparisons from the prepared matrices, download the [v6 record](https://doi.org/10.5281/zenodo.24710218) and extract its inner `CRC_organoid_source_data_and_code_v6.zip` into the current directory. Use the following commands after installation.
 
 ```sh
 python reproduce.py results_full --full-v6 CRC_organoid_source_data_and_code_v6.zip
+python extension/replay.py --out replay --full --workers 4 --v6 CRC_organoid_source_data_and_code_v6.zip
 ```
 
-## Find an input, result or figure
+## Map of the article and supplements
 
-| Archive | Contents |
+The four original organoid ZIPs retain the filenames, scripts, internal figure numbers and checksums of [v9](https://doi.org/10.5281/zenodo.25091422). Use this table for the current manuscript. Numbers in ZIP names identify historical analysis modules. The journal receives the six human-readable supplements separately.
+
+| Current item | Source in this release |
 | --- | --- |
-| `Oslo_STRATEGIC_primary.zip` | Frozen v6 inputs and outputs for the primary comparison, including Oslo expression and DSS, STRATEGIC expression and GR-AUC, coded donor linkage, weights, gene list and primary analysis scripts. The three-drug matrix and contrast estimates underlie Figure 2. |
-| `Additional_file_2_Mannheim.zip` | Gene-wise expression midranks, donor mapping, two single-agent response extracts, predictions, bootstrap intervals, code for Figure 3, and source-reconstruction scripts. The 150-gene and 149-gene checks are both included. |
-| `Additional_file_3_Paired_models.zip` | Five external series, with five 5-FU comparisons and one exploratory SN-38 comparison. Table S1 reports paired estimates and intervals. `paired_metrics.csv` lists finite bootstrap counts (`matched_finite`, `other_finite`, `delta_finite`) and links to outcome sources. The archive also contains donor scores, response ranks, score kernels and scripts. |
-| `Additional_file_5_Lapatinib_analysis.zip` | Test-donor omissions, single-drug comparators, training-donor refits and scripts for supplementary Figure S2, Figure S3 and Tables S2–S5. The `manuscript_figures` directory supplies the current Figure 1 and graphical abstract scripts. |
+| Figure 1 | `Additional_file_5_Lapatinib_analysis.zip`, script `manuscript_figures/plot_figure_1.py`, with primary donor data. |
+| Figure 2A–B, Additional file 5, Tables S6–S7 | `extension.zip`, initial simulation. Seven scenarios, three cohort sizes, 32 training sets and 24 test cohorts per fit give 16,128 evaluations. |
+| Figure 2C, Additional file 6, Table S8 | `extension.zip`, follow-up simulation. The same 3,072 paired test cohorts are evaluated under three training-error conditions, giving 9,216 rows. The first 768 equal-error evaluations overlap the initial shared-signal setting. |
+| Additional file 6, Table S9 | `extension.zip`, empirical decomposition into the contrast with the mean individual correlation and the change from combining scores, across 11 series–drug comparisons. |
+| Figure 3, Table 1 | `Oslo_STRATEGIC_primary.zip` contains the inputs, weights, predictions, three-drug matrix and paired analyses. Its plotting script retains the earlier Figure 2 label. |
+| Figure 4 | `Additional_file_2_Mannheim.zip`, including the 150-gene analysis and 149-gene check. The source script and PDF use the earlier Figure 3 label. |
+| Figure 5, Additional file 3, Table S1 | `Additional_file_3_Paired_models.zip` includes estimates, finite bootstrap counts and source links in `paired_metrics.csv`. Figure 5 uses only its five 5-FU rows, two tabulated and three reconstructed. The separate Moscow SN-38 comparison appears in Table S1. The plot is generated by `extension.zip` without pooling. |
+| Table 2, Additional file 4, Figures S2–S3 and Tables S2–S5 | `Additional_file_5_Lapatinib_analysis.zip` provides donor omissions, training refits, individual comparator and measured co-sensitivity analyses. Use the primary and Mannheim archives for the underlying measurements. |
+| Additional file 1, S1 Appendix, Tables A–E | The historical [v6 archive](https://doi.org/10.5281/zenodo.24710218) documents biopsy selection, lesion rankings, the 11 proliferation genes, molecular measurements and passage matching. |
+| Additional file 2, Figure S1 | `Additional_file_2_Mannheim.zip` contains `figure/Figure_S1_HER2_EN.pdf`, the exploratory Oslo HER2 plot originally labelled Figure 3 in v6. |
 
-The numbered ZIP names identify the analysis modules and are retained so that the original commands continue to work. The journal supplements are the human-readable documents. Each ZIP contains SHA-256 checksums. Figure 3 in this manuscript shows the Mannheim results. Figure 3 in the historical v6 record shows the earlier Oslo HER2 analysis, now a supplementary figure. Figure instructions and optional plotting dependencies are listed in the sensitivity archive's README. The complete v6 input may be used wherever a plotting or sensitivity script accepts the compact primary ZIP.
+The extension contains the current numerical graphical summary and its script. The older graphical abstract script inside the retained v9 module belongs to the earlier manuscript. The historical v9 ZIP in the extension is an input to the locked protocol. Its version label and DOI are intentional.
+
+## Provenance and citation
 
 The public Mannheim replay uses donor midranks calculated separately for each gene, retaining ties. The raw probe intensities and normalized expression R object remain at their original sources. For the five additional series the public donor table uses within-series, within-drug outcome midranks. These transformations preserve all rank-based comparisons. The original model, transformation and paired bootstrap definitions are given in each module. Cohort-specific assay scales and the sign conventions applied to them are documented in the manuscript and input metadata.
 
-## Citation
+See [RIGHTS.md](RIGHTS.md) for source credits, transformations and reuse conditions. [SHA256SUMS.txt](SHA256SUMS.txt) covers every other root file. The extension has its own manifest. The scripts produce predictions, statistical summaries and plots from data. OpenAI Codex assisted with programming, analysis checks, simulation design, documentation and plotting code. The manuscript describes this assistance.
 
-For reproducing this study, cite Yu Y, Liu F, Hu Y and Zhang H, *Drug-matched versus other-drug training for RNA-based ranking of colorectal cancer organoid sensitivity: a paired cross-centre study*, v9, Zenodo, together with the relevant source studies. [Zenodo v9 DOI 10.5281/zenodo.25091422](https://doi.org/10.5281/zenodo.25091422) · [Citation metadata](CITATION.cff)
-
-The version-independent DOI resolves to the latest published release in this series. [All versions DOI 10.5281/zenodo.24710217](https://doi.org/10.5281/zenodo.24710217)
+Cite the [v12 software archive](https://doi.org/10.5281/zenodo.25112366) and the original data sources. [CITATION.cff](CITATION.cff) identifies this release. The [all-versions DOI](https://doi.org/10.5281/zenodo.24710217) resolves to the latest release.
