@@ -1,7 +1,7 @@
 {
   "title": "Data and code for What does drug-matched training add to RNA-based sensitivity rankings? Simulations and cross-centre comparisons in colorectal cancer organoids",
   "upload_type": "software",
-  "version": "v12",
+  "version": "v12.3",
   "access_right": "open",
   "license": "other-closed",
   "creators": [
@@ -18,7 +18,7 @@
       "name": "Zhang, Henglin"
     }
   ],
-  "description": "Version v12 adds two simulation studies, a comparison of individual and combined drug scores in 11 series–drug comparisons, and an unpooled forest plot of five 5-FU series. The four original organoid analysis modules are unchanged from v9 (https://doi.org/10.5281/zenodo.25091422). The extension includes protocols, seeds, simulation results, analysis and plotting scripts, and the code for Tables S6–S9. README.md maps files to the current figures and supplements and explains which checks require the v6 archive. RIGHTS.md describes attribution and reuse terms.",
+  "description": "Version v12.3 adds the code and values table for Figure 2D. The panel counts simulated cohorts in which the 95% interval for the drug-matched correlation lies above zero while the paired difference interval includes zero. It uses the v12 simulation estimates underlying Table S7. The simulations, five-series 5-FU forest plot, 11 series–drug comparisons and four original organoid analysis modules are unchanged. The archive includes protocols, seeds, analysis scripts, results and plotting code. README.md gives reproduction instructions and identifies checks that require the v6 archive. RIGHTS.md describes attribution and reuse conditions.",
   "related_identifiers": [
     {
       "identifier": "10.17632/hr94h42xdc.3",

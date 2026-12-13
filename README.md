@@ -2,11 +2,13 @@
 
 **What does drug-matched training add to RNA-based sensitivity rankings? Simulations and cross-centre comparisons in colorectal cancer organoids**
 
-Yi Yu, Fan Liu, Yiyuan Hu and Henglin Zhang · v12 · [Zenodo 10.5281/zenodo.25112366](https://doi.org/10.5281/zenodo.25112366) · [GitHub](https://github.com/ulysses-93/crc-organoid-paired-drug-training)
+Yi Yu, Fan Liu, Yiyuan Hu and Henglin Zhang · v12.3 · [Zenodo 10.5281/zenodo.25157390](https://doi.org/10.5281/zenodo.25157390) · [GitHub](https://github.com/ulysses-93/crc-organoid-paired-drug-training)
 
 Both RNA scores are evaluated in the same donors against the same drug response. The difference in Spearman correlations (Δρ) compares training on that drug with training on two other drugs. A positive correlation for the matched model alone cannot establish specificity. The simulations show how combining scores and changing measurement precision affect this comparison.
 
 Oslo contributed 52 training donors. STRATEGIC contributed 34 test donors. We evaluated lapatinib retrospectively in 11 Mannheim donors after examining STRATEGIC. The five additional 5-FU series are shown separately. Some of the 11 series–drug comparisons reuse the same donors.
+
+Version v12.3 adds panel D to Figure 2, exports its values and checks them during replay. The simulation results and organoid analyses are unchanged from [v12](https://doi.org/10.5281/zenodo.25112366).
 
 ## Reproduce the results
 
@@ -37,6 +39,7 @@ The four original organoid ZIPs retain the filenames, scripts, internal figure n
 | Figure 1 | `Additional_file_5_Lapatinib_analysis.zip`, script `manuscript_figures/plot_figure_1.py`, with primary donor data. |
 | Figure 2A–B, Additional file 5, Tables S6–S7 | `extension.zip`, initial simulation. Seven scenarios, three cohort sizes, 32 training sets and 24 test cohorts per fit give 16,128 evaluations. |
 | Figure 2C, Additional file 6, Table S8 | `extension.zip`, follow-up simulation. The same 3,072 paired test cohorts are evaluated under three training-error conditions, giving 9,216 rows. The first 768 equal-error evaluations overlap the initial shared-signal setting. |
+| Figure 2D, Additional file 5, Table S7 | `extension/comparator/figure2.py` calculates the joint frequencies from `dataset_estimates.csv` for S1, M1, M2 and T1 at 34 test donors. The replay checks the four rows against `comparator/Figure_2D_values.csv` inside the extension. |
 | Additional file 6, Table S9 | `extension.zip`, empirical decomposition into the contrast with the mean individual correlation and the change from combining scores, across 11 series–drug comparisons. |
 | Figure 3, Table 1 | `Oslo_STRATEGIC_primary.zip` contains the inputs, weights, predictions, three-drug matrix and paired analyses. Its plotting script retains the earlier Figure 2 label. |
 | Figure 4 | `Additional_file_2_Mannheim.zip`, including the 150-gene analysis and 149-gene check. The source script and PDF use the earlier Figure 3 label. |
@@ -53,4 +56,4 @@ The public Mannheim replay uses donor midranks calculated separately for each ge
 
 See [RIGHTS.md](RIGHTS.md) for source credits, transformations and reuse conditions. [SHA256SUMS.txt](SHA256SUMS.txt) covers every other root file. The extension has its own manifest. The scripts produce predictions, statistical summaries and plots from data. OpenAI Codex assisted with programming, analysis checks, simulation design, documentation and plotting code. The manuscript describes this assistance.
 
-Cite the [v12 software archive](https://doi.org/10.5281/zenodo.25112366) and the original data sources. [CITATION.cff](CITATION.cff) identifies this release. The [all-versions DOI](https://doi.org/10.5281/zenodo.24710217) resolves to the latest release.
+Cite the [v12.3 software archive](https://doi.org/10.5281/zenodo.25157390) and the original data sources. [CITATION.cff](CITATION.cff) identifies this release. The [all-versions DOI](https://doi.org/10.5281/zenodo.24710217) resolves to the latest release.
